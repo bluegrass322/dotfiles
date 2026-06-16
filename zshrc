@@ -33,4 +33,4 @@ autoload -Uz colors && colors
 bindkey -e
 
 eval "$(mise activate zsh)"
-
+eval "$(starship init zsh)"
