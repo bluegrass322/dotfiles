@@ -19,7 +19,6 @@ notify-on-command-finish-action = bell,notify
 
 window-save-state = always
 
-keybind = ctrl+c>ctrl+m=toggle_command_palette
 keybind = cmd+r=reload_config
 
 keybind = ctrl+w>ctrl+k=goto_split:top

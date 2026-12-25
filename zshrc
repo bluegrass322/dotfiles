@@ -1,4 +1,5 @@
 export LANG=ja_JP.UTF-8
+export LC_ALL=ja_JP.UTF-8
 
 HISTFILE=~/.histfile
 HISTSIZE=10_000
@@ -32,5 +33,6 @@ autoload -Uz compinit && compinit
 autoload -Uz colors && colors
 bindkey -e
 
-eval "$(mise activate zsh)"
-
+eval "$(~/.local/bin/mise activate zsh)"
+eval "$(mise completion zsh)"
+eval "$(starship init zsh)"

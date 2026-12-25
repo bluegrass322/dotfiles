@@ -1,4 +1,8 @@
-[tasks]
+[tasks.check-outdated]
+run = "mise outdated --bump"
+
+[tasks.upgrade-latest]
+run = "mise upgrade --bump --interactive"
 
 [shell_alias]
 reload-shell = "exec $SHELL -l"
@@ -9,17 +13,69 @@ rm = "printf 'WARN: rm is dangerous command! Use trash instead\n'"
 
 brew-bundle = "brew bundle --file ~/dotfiles/Brewfile"
 brew-clean = "brew bundle --file ~/dotfiles/Brewfile --cleanup"
-compose = "docker compose"
+
+apt-up = "sudo apt update && sudo apt upgrade -y && sudo apt autoremove"
 
 [env]
 EDITOR = "nvim"
 
 [tools]
+gh = "latest"
 neovim = "latest"
 starship = "latest"
 
-[settings]
-idiomatic_version_file_enable_tools = ["python", "node"]
+colima = {
+  version = "latest",
+  depends = "lima",
+  os = ["macos"]
+}
+lima = {
+  version = "latest",
+  os = ["macos"]
+}
 
-[settings.ruby]
-compile = false
+[settings]
+
+
+# ------------------------------------------------------------------
+# Bootstrap
+# ------------------------------------------------------------------
+
+[settings.dotfiles]
+default_mode = "symlink"
+root = "~/dotfiles"
+
+[bootstrap.user]
+login_shell = "zsh"
+
+[bootstrap.packages]
+"git" = "latest"
+
+"brew-cask:firefox" = { os = "macos" }
+"brew-cask:font-ibm-plex-sans-jp" = { os = "macos" }
+"brew-cask:font-intel-one-mono" = { os = "macos" }
+"brew-cask:ghostty" = { os = "macos" }
+
+"apt:curl" = { os = "linux" }
+"apt:ghostty" = { os = "linux" }
+
+[bootstrap.repos]
+"~/.config/nvim" = {
+  url = "https://github.com/bluegrass322/neovim-settings.git",
+  ref = "main"
+}
+
+[dotfiles]
+"~/.config/git/" = "../git/"
+"~/.config/ghostty/" = "../ghostty/"
+"~/.config/starship.toml" = "../starship.toml"
+"~/.gitconfig" = "../gitconfig"
+"~/.zprofile" = "../zprofile"
+"~/.zshrc" = "../zshrc"
+
+[tasks.bootstrap]
+run = [
+  "gh auth status >/dev/null 2>&1 || gh auth login",
+  # '[ "$(uname)" != Linux ] || id -nG | grep -qw docker || sudo usermod -aG docker "$USER"',
+]
+

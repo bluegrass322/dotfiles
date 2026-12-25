@@ -1,0 +1,13 @@
+[tools]
+claude = "latest"
+
+[bootstrap.repos]
+"~/claude-settings" = {
+  url = "https://github.com/bluegrass322/claude-settings.git",
+  ref = "main"
+}
+
+[dotfiles]
+"~/.claude/CLAUDE.md" = "~/claude-settings/CLAUDE.md"
+"~/.claude/settings.json" = "~/claude-settings/settings.json"
+"~/.claude/rules" = "~/claude-settings/rules"
